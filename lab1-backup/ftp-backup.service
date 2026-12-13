@@ -1,0 +1,17 @@
+[Unit]
+Description=FTP Backup Service - directory archiving with FTP upload
+Documentation=man:tar(1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=petrov
+Group=petrov
+EnvironmentFile=/home/petrov/.ftp_credentials
+ExecStart=/home/petrov/scripts/ftp_backup.sh /home/petrov/documents 10.0.0.0/24
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

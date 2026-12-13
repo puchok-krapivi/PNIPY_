@@ -1,0 +1,12 @@
+[Unit]
+Description=Periodic FTP backup timer (every 10 minutes)
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+RandomizedDelaySec=30s
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
